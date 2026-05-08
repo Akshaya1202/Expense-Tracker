@@ -45,11 +45,16 @@ import {
           </h3>
   
           <ResponsiveContainer width="100%" height="90%">
-            <BarChart data={categoryData}>
+            <BarChart data={categoryData} accessibilityLayer={false}>
               <XAxis dataKey="name" stroke="#a1a1aa" />
               <YAxis stroke="#a1a1aa" />
               {/* <Tooltip /> */}
-              <Bar dataKey="value" fill="#6366f1" radius={[6, 6, 0, 0]} />
+              <Bar
+                dataKey="value"
+                fill="#6366f1"
+                radius={[6, 6, 0, 0]}
+                activeBar={false}
+              />
             </BarChart>
           </ResponsiveContainer>
         </div>
@@ -61,7 +66,7 @@ import {
           </h3>
   
           <ResponsiveContainer width="100%" height="90%">
-            <PieChart>
+            <PieChart accessibilityLayer={false}>
               <Pie
                 data={categoryData}
                 dataKey="value"
@@ -69,6 +74,8 @@ import {
                 outerRadius={80}
                 label
                 fill="#6366f1"
+                activeIndex={-1}
+                stroke="none"
               >
               </Pie>
               {/* <Tooltip /> */}

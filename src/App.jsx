@@ -11,6 +11,10 @@ function App() {
   const [session, setSession] = useState(null)
 
   const [expenses, setExpenses] = useState([])
+  const totalExpenses = expenses.reduce(
+    (sum, expense) => sum + Number(expense.amount || 0),
+    0
+  )
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data: { session } }) => {
@@ -97,6 +101,9 @@ function App() {
   }
 
   async function handleLogout() {
+    const shouldLogout = window.confirm('Are you sure you want to logout?')
+    if (!shouldLogout) return
+
     await supabase.auth.signOut()
   }
 
@@ -107,7 +114,10 @@ function App() {
   return (
     <div className="max-w-5xl mx-auto px-6 py-6">
       <div className="flex justify-between items-center mb-6">
-        <Header handleLogout={handleLogout} />
+        <Header
+          handleLogout={handleLogout}
+          totalExpenses={totalExpenses}
+        />
       </div>
 
       <Routes>

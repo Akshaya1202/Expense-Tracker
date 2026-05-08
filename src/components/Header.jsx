@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 
-export default function Header({ handleLogout }) {
+export default function Header({ handleLogout, totalExpenses = 0 }) {
   return (
     <header className="flex items-center justify-between w-full">
 
@@ -13,7 +13,7 @@ export default function Header({ handleLogout }) {
           </h1>
 
           <span className="text-zinc-400 text-sm">
-            Total expenses: $1000
+            Total expenses: ${totalExpenses.toFixed(2)}
           </span>
         </div>
 
